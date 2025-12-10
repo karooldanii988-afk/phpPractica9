@@ -1,0 +1,146 @@
+
+body{
+    
+    background-color: #DBF0FF; 
+    color: #333333; 
+    font-family: 'Comfortaa', cursive;
+    font-size: 1.2em;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+}
+
+/* --- Encabezado y Pie de Página  */
+header {
+    color: #FFFFFF;
+    background-color: #192A56; /* Azul Oscuro */
+    width: 100%;
+    height: 110px; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+.logo{
+    font-size: 2.5em; 
+    font-family: 'Rambla', sans-serif;
+    margin: 0;
+}
+.logo a {
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+/* Datos Personales */
+.datos-personales {
+    text-align: right;
+    font-size: 0.9em; 
+    line-height: 1.2;
+    padding-right: 10px; 
+}
+.datos-personales .nombre-completo {
+    color: #CCCCFF; /* Nombre en Morado Pastel */
+}
+.datos-personales .control-num {
+    font-size: 0.8em; 
+    color: #DBF0FF; /* Azul claro */
+}
+
+
+footer{
+    height: 40px;
+    text-align: center;
+    font-size: 0.9em;
+    padding: 5px 20px;
+    color: #FFFFFF;
+    background-color: #192A56;
+}
+
+/* --- Botón de Acción --- */
+button{
+    font-size: 1.1em;
+    padding: 10px 20px;
+    background-color: #FF6B6B; 
+    color: white;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: background-color 0.3s;
+}
+button:hover{
+    background-color: #E84848;
+}
+
+/* --- Estilos de las Cajas (Grid Areas) - TODAS MORADO PASTEL --- */
+.problema, .esquemaProblema, .datos, .formulas, .calculos, .resultado {
+    /* Morado Pastel Único */
+    background-color: #D8BFD8; 
+    color: #192A56; /* Texto Azul Oscuro para contraste */
+    border-radius: 15px; 
+    margin: 15px;
+    padding: 20px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+    /* Altura mínima para que las celdas se vean uniformes */
+    min-height: 250px; 
+}
+
+/* Títulos de las Secciones */
+h2 {
+    font-size: 2.0em; 
+    margin-top: 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #192A56; 
+}
+
+/* Resaltar el resultado */
+.resultado {
+    color: #FF6B6B; /* Rojo Coral Pastel para el valor resultante */
+    font-weight: bold;
+}
+.resultado h2 {
+    border-bottom: 2px solid #192A56;
+}
+
+.imgProblema{
+    border-radius:10px;
+    margin: 10px;
+    width: 90%; 
+    max-width: 300px;
+    height: auto;
+    border: 3px solid #192A56; 
+}
+
+/* --- Estructura del Contenedor (Grid) - 2x3 --- */
+#contenedor{
+    display: grid;
+    /* Dos columnas iguales */
+    grid-template-columns: repeat(2, [col] 1fr); 
+    grid-template-rows: auto;
+    /* Las áreas se colocan en 3 filas (a1/a2, a3/a4, a5/a6) */
+    grid-template-areas: "a1 a2"  /* Fila 1: Problema | Esquema */
+                         "a3 a4"  /* Fila 2: Datos | Fórmulas */
+                         "a5 a6";  /* Fila 3: Solución | Resultado */
+    
+    width: 95%; 
+    max-width: 1200px; 
+    margin: 20px auto; 
+    gap: 10px; /* Espacio entre las cajas */
+}
+
+
+@media (max-width: 768px) {
+    #contenedor {
+        grid-template-columns: 1fr; 
+        grid-template-areas: "a1"
+                             "a2"
+                             "a3"
+                             "a4"
+                             "a5"
+                             "a6";
+        width: 90%;
+    }
+}
